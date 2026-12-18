@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krysova — сайты и графический дизайн</title>
+<meta name="description" content="Krysova — студия Маши Крысовой. Делаю сайты, логотипы и графику для соцсетей: с характером, понятно и по делу.">
+<meta property="og:title" content="Krysova — сайты и графический дизайн">
+<meta property="og:description" content="Сайты, логотипы и графика с характером.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐀%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff6ec;
+    --ink:#1f1a24;
+    --muted:#6b6372;
+    --pink:#ff6fa5;
+    --pink-soft:#ffd3e3;
+    --lime:#d6f36b;
+    --card:#ffffff;
+    --line:#1f1a24;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.logo{font-family:'Unbounded','Manrope',sans-serif;line-height:1.1;letter-spacing:-.02em}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;z-index:99}
+
+  /* header */
+  header{padding:20px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-weight:700;font-size:22px;text-decoration:none}
+  .logo span{color:var(--pink)}
+  nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+  nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+  nav a:hover,nav a:focus-visible{border-color:var(--pink);outline:none}
+
+  /* buttons */
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;
+    background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;
+    border:2px solid var(--ink);transition:transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink);outline:none}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--lime)}
+
+  /* hero */
+  .hero{padding:40px 0 70px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+  .tag{
+    display:inline-block;background:var(--lime);border:2px solid var(--line);
+    padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(34px,6vw,64px);font-weight:700}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--pink-soft) 62%)}
+  .lead{margin:22px 0 30px;font-size:18px;color:var(--muted);max-width:30em}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .mascot{width:100%;max-width:380px;justify-self:center;animation:bob 4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+
+  /* ticker */
+  .ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'Unbounded',sans-serif;font-size:15px}
+  .ticker div{display:inline-block;padding-left:100%;animation:run 26s linear infinite}
+  @keyframes run{to{transform:translateX(-100%)}}
+  .ticker b{color:var(--pink);margin:0 18px}
+
+  section{padding:80px 0}
+  h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:12px}
+  .sub{color:var(--muted);margin-bottom:38px;max-width:36em}
+
+  /* services */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:28px;transition:transform .2s, box-shadow .2s;
+  }
+  .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .card .ico{font-size:34px;margin-bottom:14px;display:block}
+  .card h3{font-size:19px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px}
+  .card:nth-child(2){background:var(--pink-soft)}
+  .card:nth-child(3){background:var(--lime)}
+  .card:nth-child(2) p,.card:nth-child(3) p{color:#3a3340}
+
+  /* process */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+  .steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:16px}
+  .steps li::before{content:"0" counter(s);font-family:'Unbounded',sans-serif;color:var(--pink);font-weight:700;font-size:15px}
+  .steps h3{font-size:17px;margin:8px 0}
+  .steps p{font-size:14px;color:var(--muted)}
+
+  /* portfolio */
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .work{
+    aspect-ratio:4/3;border:2px dashed var(--ink);border-radius:var(--radius);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    text-align:center;padding:16px;color:var(--muted);background:rgba(255,255,255,.5);
+  }
+  .work strong{font-family:'Unbounded',sans-serif;color:var(--ink);font-size:15px}
+  .work span{font-size:13px}
+
+  /* about */
+  .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+  .about .mascot{max-width:260px;animation:none}
+  .about p{margin-bottom:14px;color:#3a3340}
+
+  /* contact */
+  .contact{padding-bottom:90px}
+  .box{
+    background:var(--ink);color:var(--bg);border-radius:32px;padding:56px 36px;text-align:center;
+  }
+  .box h2{color:#fff}
+  .box p{color:#cfc7d6;margin:0 auto 28px;max-width:30em}
+  .box .btn{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+  .box .btn:hover,.box .btn:focus-visible{box-shadow:4px 4px 0 var(--lime)}
+
+  footer{padding:26px 0 40px;text-align:center;font-size:14px;color:var(--muted)}
+
+  @media (max-width:860px){
+    .hero .wrap,.about .wrap{grid-template-columns:1fr}
+    .mascot{max-width:260px;order:-1}
+    .grid,.works{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    nav{display:none}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">krysova<span>.</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как работаю</a>
+      <a href="#works">Работы</a>
+      <a href="#about">Обо мне</a>
+    </nav>
+    <a class="btn ghost" href="#contact">Написать</a>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top" class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Студия дизайна · Маша Крысова</span>
+        <h1>Сайты и графика <em>с характером</em></h1>
+        <p class="lead">Делаю сайты, логотипы и оформление для соцсетей. Чтобы выглядело красиво, было понятно клиентам и не пугало вас сложностями.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Обсудить проект</a>
+          <a class="btn ghost" href="#services">Что делаю</a>
+        </div>
+      </div>
+
+      <!-- Маскот: крысёнок -->
+      <svg class="mascot" viewBox="0 0 260 220" role="img" aria-label="Милый крысёнок — маскот студии">
+        <path d="M196 162 C 246 168, 252 118, 226 104" fill="none" stroke="#ff6fa5" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="130" cy="150" rx="78" ry="52" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <ellipse cx="100" cy="196" rx="22" ry="9" fill="#ffd3e3" stroke="#1f1a24" stroke-width="3"/>
+        <ellipse cx="160" cy="198" rx="22" ry="9" fill="#ffd3e3" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="62" cy="62" r="30" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="62" cy="62" r="18" fill="#ffd3e3"/>
+        <circle cx="118" cy="56" r="30" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="118" cy="56" r="18" fill="#ffd3e3"/>
+        <ellipse cx="86" cy="112" rx="58" ry="48" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="66" cy="102" r="6.5" fill="#1f1a24"/>
+        <circle cx="68" cy="100" r="2" fill="#fff"/>
+        <circle cx="106" cy="102" r="6.5" fill="#1f1a24"/>
+        <circle cx="108" cy="100" r="2" fill="#fff"/>
+        <ellipse cx="86" cy="128" rx="8" ry="6" fill="#ff6fa5" stroke="#1f1a24" stroke-width="2.5"/>
+        <path d="M86 134 Q 80 144 72 142 M86 134 Q 92 144 100 142" fill="none" stroke="#1f1a24" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="50" cy="122" r="8" fill="#ff6fa5" opacity=".35"/>
+        <circle cx="122" cy="122" r="8" fill="#ff6fa5" opacity=".35"/>
+        <path d="M34 124 L8 118 M34 130 L8 134 M138 124 L164 118 M138 130 L164 134" stroke="#1f1a24" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="150" y="128" width="66" height="44" rx="6" fill="#d6f36b" stroke="#1f1a24" stroke-width="3" transform="rotate(-8 183 150)"/>
+        <circle cx="182" cy="150" r="7" fill="#ff6fa5" stroke="#1f1a24" stroke-width="2.5" transform="rotate(-8 183 150)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div>
+      сайты <b>✦</b> логотипы <b>✦</b> айдентика <b>✦</b> графика для соцсетей <b>✦</b> баннеры <b>✦</b> сайты <b>✦</b> логотипы <b>✦</b> айдентика <b>✦</b> графика для соцсетей <b>✦</b> баннеры <b>✦</b>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Что делаю</h2>
+      <p class="sub">Три направления, которые закрывают почти всё, что нужно небольшому бизнесу или личному бренду.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="ico" aria-hidden="true">🖥️</span>
+          <h3>Сайты</h3>
+          <p>Визитки, лендинги и портфолио. Аккуратный дизайн, удобно на телефоне, быстро открывается.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">✏️</span>
+          <h3>Логотипы и айдентика</h3>
+          <p>Знак, цвета, шрифты — чтобы вас узнавали с первого взгляда и везде выглядели единым целым.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">📱</span>
+          <h3>Графика для соцсетей</h3>
+          <p>Шаблоны постов, обложки, аватарки, баннеры. Ведёте сами, а выглядит как у большой команды.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="background:#fff;border-block:2px solid var(--ink)">
+    <div class="wrap">
+      <h2>Как проходит работа</h2>
+      <p class="sub">Без сюрпризов: на каждом шаге вы знаете, что происходит.</p>
+      <ol class="steps">
+        <li><h3>Знакомство</h3><p>Обсуждаем задачу, сроки и пожелания. Показываю примеры, чтобы попасть в ваш вкус.</p></li>
+        <li><h3>Эскизы</h3><p>Готовлю первые варианты. Вы выбираете, что нравится, а что поправить.</p></li>
+        <li><h3>Доработка</h3><p>Довожу выбранное до идеала и вношу правки по вашим комментариям.</p></li>
+        <li><h3>Запуск</h3><p>Передаю файлы или публикую сайт, объясняю, как им пользоваться.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>Работы</h2>
+      <p class="sub">Портфолио скоро появится. Здесь будут реальные проекты с описанием задачи и результата.</p>
+      <div class="works">
+        <div class="work"><strong>Проект 01</strong><span>скоро здесь</span></div>
+        <div class="work"><strong>Проект 02</strong><span>скоро здесь</span></div>
+        <div class="work"><strong>Проект 03</strong><span>скоро здесь</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" style="padding-top:0">
+    <div class="wrap">
+      <svg class="mascot" viewBox="0 0 260 220" role="img" aria-label="Крысёнок-маскот" style="max-width:260px">
+        <path d="M196 162 C 246 168, 252 118, 226 104" fill="none" stroke="#ff6fa5" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="130" cy="150" rx="78" ry="52" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="62" cy="62" r="30" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="62" cy="62" r="18" fill="#ffd3e3"/>
+        <circle cx="118" cy="56" r="30" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <circle cx="118" cy="56" r="18" fill="#ffd3e3"/>
+        <ellipse cx="86" cy="112" rx="58" ry="48" fill="#ddd6e6" stroke="#1f1a24" stroke-width="3"/>
+        <path d="M54 104 Q 66 94 78 104 M94 104 Q 106 94 118 104" fill="none" stroke="#1f1a24" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="86" cy="128" rx="8" ry="6" fill="#ff6fa5" stroke="#1f1a24" stroke-width="2.5"/>
+        <path d="M70 138 Q 86 152 102 138" fill="none" stroke="#1f1a24" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="50" cy="122" r="8" fill="#ff6fa5" opacity=".35"/>
+        <circle cx="122" cy="122" r="8" fill="#ff6fa5" opacity=".35"/>
+      </svg>
+      <div>
+        <h2>Привет, я Маша</h2>
+        <p>Я дизайнер и делаю сайты и графику. Фамилия у меня Крысова, поэтому крысёнок стал талисманом студии: он умный, любопытный и всегда находит выход.</p>
+        <p>Мне важно, чтобы работа выглядела хорошо и при этом решала вашу задачу: приводила клиентов, вызывала доверие и была понятной.</p>
+        <p>Работаю напрямую, без посредников и менеджеров: вы общаетесь со мной на каждом этапе.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="box">
+        <h2>Давайте сделаем что-то классное</h2>
+        <p>Напишите пару слов о проекте: что нужно, для кого и к какому сроку. Отвечу и предложу, с чего начать.</p>
+        <!-- Замените ссылку на свой Telegram, например https://t.me/ваш_ник -->
+        <a class="btn" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y">2026</span> Krysova · Маша Крысова</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
